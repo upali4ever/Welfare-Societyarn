@@ -358,7 +358,7 @@
                                             <th class="py-3 px-4 font-semibold">අදාළ මාසය</th>
                                             <th class="py-3 px-4 font-semibold">ගෙවූ දිනය</th>
                                             <th class="py-3 px-4 font-semibold text-right">මුදල</th>
-                                            <th class="py-3 px-4 font-semibold text-center">රිසිට්</th>
+                                            <th class="py-3 px-4 font-semibold text-center">ක්‍රියාමාර්ග</th>
                                         </tr>
                                     </thead>
                                     <tbody id="subscriptionsTableBody" class="divide-y divide-slate-100 text-sm">
@@ -1347,14 +1347,14 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                     <td class="py-3.5 px-4">
                         <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${m.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
                             ${m.status === 'Active' ? 'සක්‍රීය' : 'අක්‍රීය'}
-                        </span>
-                    </td>
-                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
-                        <button onclick="openMemberModal('${m.id}')" class="p-2 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition" title="Edit">
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+                        <button onclick="openMemberModal('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 rounded-lg transition" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Edit</span>
                         </button>
-                        <button onclick="deleteMember('${m.id}')" class="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="Delete">
+                        <button onclick="deleteMember('${m.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 rounded-lg transition" title="Delete Member">
                             <i class="fa-solid fa-trash-can"></i>
+                            <span>Delete</span>
                         </button>
                     </td>
                 </tr>
@@ -1420,13 +1420,26 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
         }
 
         async function deleteMember(id) {
-            const confirmed = await customConfirm('සාමාජිකයා ඉවත් කිරීම', 'ඔබට මෙම සාමාජිකයා පද්ධතියෙන් ඉවත් කිරීමට අවශ්‍යද?');
+            const member = appData.members.find(m => m.id === id);
+            if (!member) return;
+
+            const confirmed = await customConfirm(
+                'සාමාජිකයා ඉවත් කිරීම',
+                `${member.member_code} - ${member.name} සාමාජිකයා සහ ඔහුට අදාළ සියලුම ගෙවීම්/ණය වාර්තා පද්ධතියෙන් මකා දැමීමට අවශ්‍යද?`
+            );
             if (!confirmed) return;
 
+            const memberLoanIds = appData.loans.filter(l => l.member_id === id).map(l => l.id);
+
             appData.members = appData.members.filter(m => m.id !== id);
+            appData.subscriptions = appData.subscriptions.filter(s => s.member_id !== id);
+            appData.loans = appData.loans.filter(l => l.member_id !== id);
+            appData.loan_payments = appData.loan_payments.filter(lp => !memberLoanIds.includes(lp.loan_id));
+            appData.welfare_transactions = appData.welfare_transactions.filter(w => w.member_id !== id);
+
             saveLocalData();
             await deleteRecordFromSupabase('members', id);
-            showToast('සාමාජිකයා ඉවත් කරන ලදී.', 'info');
+            showToast(`${member.member_code} - ${member.name} පද්ධතියෙන් ඉවත් කරන ලදී.`, 'info');
             refreshAllUI();
         }
 
@@ -1484,14 +1497,34 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                         <td class="py-3 px-4 text-xs font-medium text-slate-600">${s.month_year}</td>
                         <td class="py-3 px-4 text-xs text-slate-500">${s.paid_date}</td>
                         <td class="py-3 px-4 text-right font-bold text-emerald-700">${formatLKR(s.amount)}</td>
-                        <td class="py-3 px-4 text-center">
-                            <button onclick="openReceiptModal('මාසික සාමාජික මුදල්', '${m.member_code} - ${m.name}', 'අදාළ මාසය: ${s.month_year}', '${s.paid_date}', ${s.amount})" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 rounded-lg transition">
+                        <td class="py-3 px-4 text-center whitespace-nowrap space-x-1">
+                            <button onclick="openReceiptModal('මාසික සාමාජික මුදල්', '${m.member_code} - ${m.name}', 'අදාළ මාසය: ${s.month_year}', '${s.paid_date}', ${s.amount})" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 rounded-lg transition" title="රිසිට්පත බලන්න">
                                 <i class="fa-solid fa-receipt mr-1"></i>රිසිට්
+                            </button>
+                            <button onclick="deleteSubscription('${s.id}')" class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="ගෙවීම මකන්න">
+                                <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        async function deleteSubscription(id) {
+            const sub = appData.subscriptions.find(s => s.id === id);
+            if (!sub) return;
+            const m = getMemberById(sub.member_id);
+            const confirmed = await customConfirm(
+                'මාසික ගෙවීම මකා දැමීම',
+                `${m.member_code} - ${m.name} (${sub.month_year} - ${formatLKR(sub.amount)}) ගෙවීම් වාර්තාව මකා දැමීමට අවශ්‍යද?`
+            );
+            if (!confirmed) return;
+
+            appData.subscriptions = appData.subscriptions.filter(s => s.id !== id);
+            saveLocalData();
+            await deleteRecordFromSupabase('subscriptions', id);
+            showToast('මාසික සාමාජික මුදල් වාර්තාව මකා දමන ලදී.', 'info');
+            refreshAllUI();
         }
 
         // --- 4. Loan Management (5% Monthly Interest, 3 or 4 Month Term) ---
