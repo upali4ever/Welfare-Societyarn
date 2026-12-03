@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>සුභසාධක සමිති කළමනාකරණ පද්ධතිය | Welfare Society System</title>
+    <title>තැපැල් සුභසාධක සංගමය | Postal Welfare Society</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans Sinhala & Inter -->
@@ -55,13 +55,14 @@
     <!-- ==================== 0. LOGIN SCREEN ==================== -->
     <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 border border-emerald-800/20">
-            <!-- Header -->
+            <!-- Organization Header -->
             <div class="text-center space-y-2">
                 <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl shadow-inner">
-                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <i class="fa-solid fa-envelope-open-text"></i>
                 </div>
-                <h1 class="text-xl font-bold text-slate-900">එක්සත් සුභසාධක සමිතිය</h1>
-                <p class="text-xs text-slate-500">කළමනාකරණ පද්ධතියට පිවිසෙන්න (System Login)</p>
+                <h1 class="text-xl font-bold text-slate-900">තැපැල් සුභසාධක සංගමය</h1>
+                <p class="text-xs font-medium text-emerald-700">Postal Welfare Society</p>
+                <p class="text-[11px] text-slate-500">කළමනාකරණ පද්ධතියට පිවිසෙන්න (System Login)</p>
             </div>
 
             <!-- Role Switcher Tabs -->
@@ -104,7 +105,7 @@
                 </button>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 flex items-center justify-between">
                     <span>Default: <strong class="text-slate-700">admin</strong> / <strong class="text-slate-700">admin123</strong></span>
-                    <button type="button" onclick="fillDemoAdmin()" class="text-emerald-700 font-semibold hover:underline">Auto-Fill</button>
+                    <button type="button" onclick="fillDemoAdmin()" class="text-emerald-700 font-semibold hover:underline">Auto-Fill Demo</button>
                 </div>
             </form>
 
@@ -130,7 +131,7 @@
                 </button>
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 flex items-center justify-between">
                     <span>Demo: <strong class="text-slate-700">M-001</strong> / <strong class="text-slate-700">0771234567</strong></span>
-                    <button type="button" onclick="fillDemoMember()" class="text-teal-700 font-semibold hover:underline">Auto-Fill</button>
+                    <button type="button" onclick="fillDemoMember()" class="text-teal-700 font-semibold hover:underline">Auto-Fill Demo</button>
                 </div>
             </form>
 
@@ -149,13 +150,13 @@
         <div class="flex min-h-screen">
             <!-- Desktop Sidebar -->
             <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-emerald-900 text-white shadow-xl no-print">
-                <div class="flex items-center gap-3 px-6 py-5 bg-emerald-950 border-b border-emerald-800">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white font-bold text-xl shadow">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
+                <div class="flex items-center gap-3 px-5 py-5 bg-emerald-950 border-b border-emerald-800">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center text-white font-bold text-xl shadow shrink-0">
+                        <i class="fa-solid fa-envelope-open-text"></i>
                     </div>
-                    <div>
-                        <h1 class="font-bold text-base leading-tight">එක්සත් සුභසාධක සමිතිය</h1>
-                        <span class="text-xs text-emerald-300">Admin / භාණ්ඩාගාරික</span>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-sm leading-tight truncate">තැපැල් සුභසාධක සංගමය</h1>
+                        <span class="text-[11px] text-emerald-300 block truncate">Postal Welfare Society</span>
                     </div>
                 </div>
 
@@ -206,16 +207,19 @@
                 <!-- Top Header -->
                 <header class="bg-white border-b border-slate-200 sticky top-0 z-30 px-4 py-3 flex items-center justify-between shadow-sm no-print">
                     <div class="flex items-center gap-2.5 md:hidden">
-                        <div class="w-9 h-9 rounded-lg bg-emerald-700 flex items-center justify-center text-white">
-                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        <div class="w-9 h-9 rounded-lg bg-emerald-700 flex items-center justify-center text-white shrink-0">
+                            <i class="fa-solid fa-envelope-open-text"></i>
                         </div>
                         <div>
-                            <h1 class="font-bold text-sm text-slate-900">එක්සත් සුභසාධක සමිතිය</h1>
-                            <p id="mobileSyncBadge" class="text-[11px] text-amber-600 font-medium">Admin Mode</p>
+                            <h1 class="font-bold text-sm text-slate-900 leading-tight">තැපැල් සුභසාධක සංගමය</h1>
+                            <p id="mobileSyncBadge" class="text-[11px] text-amber-600 font-medium">Postal Welfare Society</p>
                         </div>
                     </div>
                     <div class="hidden md:block">
-                        <h2 id="pageHeaderTitle" class="text-lg font-bold text-slate-800">මුල් පිටුව / සාරාංශය (Dashboard)</h2>
+                        <div class="flex items-center gap-2">
+                            <h2 id="pageHeaderTitle" class="text-lg font-bold text-slate-800">මුල් පිටුව / සාරාංශය (Dashboard)</h2>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200/70">තැපැල් සුභසාධක සංගමය</span>
+                        </div>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="syncWithSupabase(true)" id="headerSyncBtn" title="Sync Now" class="hidden px-3 py-1.5 text-xs font-medium bg-teal-50 text-teal-700 border border-teal-200 rounded-lg hover:bg-teal-100 transition">
@@ -636,8 +640,8 @@
                     <section id="tab-reports" class="tab-content hidden space-y-6">
                         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
                             <div>
-                                <h3 class="text-lg font-bold text-slate-800">මූල්‍ය වාර්තා සහ දත්ත බාගත කිරීම්</h3>
-                                <p class="text-xs text-slate-500">සමිතියේ සම්පූර්ණ ආදායම් සහ වියදම් වාර්තාව මුද්‍රණය කිරීම හෝ CSV ලෙස ලබාගැනීම</p>
+                                <h3 class="text-lg font-bold text-slate-800">මූල්‍ය වාර්තා - තැපැල් සුභසාධක සංගමය</h3>
+                                <p class="text-xs text-slate-500">Postal Welfare Society — ආදායම් සහ වියදම් වාර්තාව මුද්‍රණය කිරීම හෝ CSV ලෙස ලබාගැනීම</p>
                             </div>
                             <div class="flex flex-wrap gap-2.5">
                                 <button type="button" onclick="exportTransactionsCSV()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-2">
@@ -728,12 +732,12 @@
         <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-md">
             <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-lg">
-                        <i class="fa-solid fa-user-check"></i>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-lg shrink-0">
+                        <i class="fa-solid fa-envelope-open-text"></i>
                     </div>
                     <div>
-                        <h1 class="font-bold text-sm sm:text-base leading-tight">එක්සත් සුභසාධක සමිතිය - සාමාජික ද්වාරය</h1>
-                        <p id="memberPortalSubtitle" class="text-xs text-emerald-300">M-001</p>
+                        <h1 class="font-bold text-sm sm:text-base leading-tight">තැපැල් සුභසාධක සංගමය - සාමාජික ද්වාරය</h1>
+                        <p id="memberPortalSubtitle" class="text-xs text-emerald-300">Postal Welfare Society | M-001</p>
                     </div>
                 </div>
                 <button type="button" onclick="handleLogout()" class="px-3.5 py-2 text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white rounded-xl shadow transition flex items-center gap-1.5">
@@ -757,7 +761,7 @@
                 </div>
                 <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
                     <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>
-                    ඔබගේ පුද්ගලික ගිණුම් තොරතුරු (Read-Only View)
+                    තැපැල් සුභසාධක සංගමය (Read-Only View)
                 </div>
             </div>
 
@@ -774,7 +778,7 @@
                     <p id="memStatLoanStatus" class="text-xs text-slate-400 mt-1">සක්‍රීය ණය නොමැත</p>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-                    <p class="text-xs font-medium text-slate-500">සමිතියේ මුළු අරමුදල් ශේෂය</p>
+                    <p class="text-xs font-medium text-slate-500">සංගමයේ මුළු අරමුදල් ශේෂය</p>
                     <h3 id="memStatSocietyFund" class="text-2xl font-bold text-slate-800 mt-1">රු. 0.00</h3>
                     <p class="text-xs text-slate-400 mt-1">පොදු අරමුදල් තත්ත්වය</p>
                 </div>
@@ -810,7 +814,7 @@
             <!-- Society Welfare Notices -->
             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <div class="px-5 py-4 border-b border-slate-100">
-                    <h3 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-heart-pulse text-rose-600 mr-2"></i>සමිතියේ මරණාධාර සහ සුභසාධන නිවේදන</h3>
+                    <h3 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-heart-pulse text-rose-600 mr-2"></i>සංගමයේ මරණාධාර සහ සුභසාධන නිවේදන</h3>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -868,7 +872,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">ලිපිනය *</label>
-                    <textarea id="memAddressInput" rows="2" placeholder="නො. 12, පන්සල පාර, මහරගම" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                    <textarea id="memAddressInput" rows="2" placeholder="නො. 12, තැපැල් කාර්යාල පාර, මහරගම" required class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeMemberModal()" class="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">අවලංගු කරන්න</button>
@@ -913,14 +917,15 @@
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div id="receiptPrintableArea" class="border-2 border-dashed border-slate-300 rounded-xl p-5 space-y-3 text-center">
                 <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-lg">
-                    <i class="fa-solid fa-check"></i>
+                    <i class="fa-solid fa-envelope-open-text"></i>
                 </div>
                 <div>
-                    <h4 class="font-bold text-base text-slate-900">එක්සත් සුභසාධක සමිතිය</h4>
+                    <h4 class="font-bold text-base text-slate-900">තැපැල් සුභසාධක සංගමය</h4>
+                    <p class="text-[11px] font-semibold text-emerald-700">Postal Welfare Society</p>
                     <p class="text-[11px] text-slate-500">නිල මුදල් ලදුපත (Official Receipt)</p>
                 </div>
                 <div class="border-t border-b border-slate-200 py-3 text-left text-xs space-y-2" id="receiptContentBody"></div>
-                <p class="text-[10px] text-slate-400">ස්තූතියි! පරිගණකගත ලදුපතකි.</p>
+                <p class="text-[10px] text-slate-400">ස්තූතියි! තැපැල් සුභසාධක සංගමය - පරිගණකගත ලදුපතකි.</p>
             </div>
             <div class="flex gap-2 no-print">
                 <button type="button" onclick="closeReceiptModal()" class="flex-1 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">වසන්න</button>
@@ -941,7 +946,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-lg text-slate-800">පද්ධති සැකසුම් සහ Supabase Sync</h3>
-                        <p class="text-xs text-slate-500">Admin මුරපදය වෙනස් කිරීම සහ Cloud Database සම්බන්ධතාවය</p>
+                        <p class="text-xs text-slate-500">තැපැල් සුභසාධක සංගමය — Admin මුරපදය සහ Cloud Database</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -980,6 +985,9 @@
                 <div class="flex flex-wrap gap-2 pt-1">
                     <button type="submit" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow transition">
                         <i class="fa-solid fa-plug mr-1"></i>සුරකින්න සහ සම්බන්ධ කරන්න
+                    </button>
+                    <button type="button" onclick="testSupabaseConnection()" class="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl shadow transition">
+                        <i class="fa-solid fa-vial mr-1"></i>Test & Sync
                     </button>
                     <button type="button" onclick="disconnectSupabase()" class="px-4 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl transition">
                         විසන්ධි කරන්න (Offline Mode)
@@ -1057,7 +1065,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
             <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h4 class="text-sm font-bold text-rose-800">4. පද්ධති දත්ත කළමනාකරණය (Reset / Demo Data)</h4>
-                    <p class="text-xs text-rose-600">නව සමිතියක් සඳහා ආරම්භ කිරීමට දැනට ඇති Demo දත්ත සියල්ල මකා දැමිය හැක.</p>
+                    <p class="text-xs text-rose-600">නව සංගමයක් සඳහා ආරම්භ කිරීමට දැනට ඇති Demo දත්ත සියල්ල මකා දැමිය හැක.</p>
                 </div>
                 <div class="flex gap-2 shrink-0">
                     <button type="button" onclick="resetToDemoData(false)" class="px-3 py-2 bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 text-xs font-semibold rounded-xl transition">
@@ -1089,10 +1097,10 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         // --- Storage Keys ---
-        const STORAGE_KEY = 'welfare_society_data_v2';
-        const SB_CONFIG_KEY = 'welfare_supabase_config_v2';
-        const ADMIN_AUTH_KEY = 'welfare_admin_auth_v2';
-        const SESSION_KEY = 'welfare_active_session_v2';
+        const STORAGE_KEY = 'postal_welfare_society_data_v1';
+        const SB_CONFIG_KEY = 'postal_welfare_supabase_config_v1';
+        const ADMIN_AUTH_KEY = 'postal_welfare_admin_auth_v1';
+        const SESSION_KEY = 'postal_welfare_active_session_v1';
 
         let appData = {
             members: [],
@@ -1175,16 +1183,16 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
             });
         }
 
-        // --- Sample Data ---
+        // --- Sample Data (Includes 3-Month & 4-Month Loans + Subscriptions + Welfare) ---
         function getSampleData() {
             const today = new Date().toISOString().split('T')[0];
             const thisMonth = today.slice(0, 7);
             return {
                 members: [
-                    { id: 'm1', member_code: 'M-001', name: 'කේ.ඩී. සුනිල් පෙරේරා', nic: '197823401234', phone: '0771234567', address: 'නො. 45, විහාර මාවත, මහරගම', status: 'Active' },
-                    { id: 'm2', member_code: 'M-002', name: 'එම්.ඒ. චන්ද්‍රාවතී', nic: '198265409876', phone: '0719876543', address: 'නො. 12/A, සමගි පෙදෙස, පන්නිපිටිය', status: 'Active' },
-                    { id: 'm3', member_code: 'M-003', name: 'ආර්.පී. කසුන් මධුසංඛ', nic: '199112304567', phone: '0764567890', address: 'නො. 88, තලවතුගොඩ පාර, හෝකන්දර', status: 'Active' },
-                    { id: 'm4', member_code: 'M-004', name: 'ඩබ්.ජී. නිමල් කරුණාරත්න', nic: '196934501122', phone: '0753344556', address: 'නො. 05, වැව පාර, බොරලැස්ගමුව', status: 'Inactive' }
+                    { id: 'm1', member_code: 'M-001', name: 'කේ.ඩී. සුනිල් පෙරේරා', nic: '197823401234', phone: '0771234567', address: 'තැපැල් කාර්යාලය, මහරගම', status: 'Active' },
+                    { id: 'm2', member_code: 'M-002', name: 'එම්.ඒ. චන්ද්‍රාවතී', nic: '198265409876', phone: '0719876543', address: 'උප තැපැල් කාර්යාලය, පන්නිපිටිය', status: 'Active' },
+                    { id: 'm3', member_code: 'M-003', name: 'ආර්.පී. කසුන් මධුසංඛ', nic: '199112304567', phone: '0764567890', address: 'තැපැල් සේවා, හෝකන්දර', status: 'Active' },
+                    { id: 'm4', member_code: 'M-004', name: 'ඩබ්.ජී. නිමල් කරුණාරත්න', nic: '196934501122', phone: '0753344556', address: 'තැපැල් නිවාස, බොරලැස්ගමුව', status: 'Inactive' }
                 ],
                 subscriptions: [
                     { id: 's1', member_id: 'm1', month_year: thisMonth, amount: 500, paid_date: today },
@@ -1205,6 +1213,20 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                         paid_amount: 3833.33,
                         start_date: today,
                         status: 'Active'
+                    },
+                    {
+                        id: 'l2',
+                        member_id: 'm2',
+                        principal: 12000,
+                        interest_rate: 5,
+                        months: 4,
+                        duration: 4,
+                        total_interest: 2400,
+                        total_payable: 14400,
+                        monthly_installment: 3600,
+                        paid_amount: 3600,
+                        start_date: today,
+                        status: 'Active'
                     }
                 ],
                 loan_payments: [
@@ -1214,6 +1236,13 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                         amount: 3833.33,
                         paid_date: today,
                         note: '1 / 3 වන වාරිකය'
+                    },
+                    {
+                        id: 'lp2',
+                        loan_id: 'l2',
+                        amount: 3600,
+                        paid_date: today,
+                        note: '1 / 4 වන වාරිකය'
                     }
                 ],
                 welfare_transactions: [
@@ -1336,7 +1365,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                     await syncWithSupabase(false);
                 }
                 enterApplication();
-                showToast('Admin / භාණ්ඩාගාරික ලෙස සාර්ථකව පිවිසුණි.');
+                showToast('තැපැල් සුභසාධක සංගමය - Admin ලෙස පිවිසුණි.');
             } else {
                 showLoginError('Admin පරිශීලක නාමය හෝ මුරපදය වැරදියි. නැවත පරීක්ෂා කරන්න.');
             }
@@ -1352,7 +1381,6 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>පරීක්ෂා කරමින්...</span>';
 
             try {
-                // If Supabase is configured, pull latest data so members can log in from any device
                 if (supabaseClient) {
                     await syncWithSupabase(false);
                 }
@@ -1377,7 +1405,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 }
 
                 if (matchedMember.status === 'Inactive') {
-                    showLoginError('මෙම සාමාජික ගිණුම දැනට අක්‍රීය (Inactive) තත්ත්වයේ පවතී. කරුණාකර සමිතිය අමතන්න.');
+                    showLoginError('මෙම සාමාජික ගිණුම දැනට අක්‍රීය (Inactive) තත්ත්වයේ පවතී. කරුණාකර සංගමය අමතන්න.');
                     return;
                 }
 
@@ -1442,29 +1470,25 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 return;
             }
 
-            document.getElementById('memberPortalSubtitle').textContent = `${member.member_code} | ${member.name}`;
+            document.getElementById('memberPortalSubtitle').textContent = `Postal Welfare Society | ${member.member_code} - ${member.name}`;
             document.getElementById('memViewCode').textContent = member.member_code;
             document.getElementById('memViewName').textContent = member.name;
             document.getElementById('memViewDetails').textContent = `NIC: ${member.nic || '-'} | දුරකථන: ${member.phone || '-'} | ලිපිනය: ${member.address || '-'}`;
 
-            // Subscriptions for this member
             const mySubs = appData.subscriptions.filter(s => s.member_id === member.id);
             const totalFeesPaid = mySubs.reduce((sum, s) => sum + Number(s.amount || 0), 0);
             document.getElementById('memStatTotalFees').textContent = formatLKR(totalFeesPaid);
             document.getElementById('memStatFeeMonths').textContent = `ගෙවූ වාර ගණන: ${mySubs.length}`;
 
-            // Loans for this member
             const myLoans = appData.loans.filter(l => l.member_id === member.id);
             const activeLoans = myLoans.filter(l => l.status === 'Active');
             const totalLoanRemaining = activeLoans.reduce((sum, l) => sum + Math.max(0, Number(l.total_payable) - Number(l.paid_amount)), 0);
             document.getElementById('memStatLoanBalance').textContent = formatLKR(totalLoanRemaining);
             document.getElementById('memStatLoanStatus').textContent = activeLoans.length > 0 ? `සක්‍රීය ණය: ${activeLoans.length}` : 'සක්‍රීය ණය නොමැත';
 
-            // Society Fund Balance
             const totals = calculateFinancialTotals();
             document.getElementById('memStatSocietyFund').textContent = formatLKR(totals.netBalance);
 
-            // Render Member's Loans
             const loansContainer = document.getElementById('memPortalLoansContainer');
             if (myLoans.length === 0) {
                 loansContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">ඔබට ණය වාර්තා නොමැත.</p>`;
@@ -1473,10 +1497,11 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                     const duration = loan.duration || loan.months || 3;
                     const remaining = Math.max(0, Number((loan.total_payable - loan.paid_amount).toFixed(2)));
                     const payments = appData.loan_payments.filter(p => p.loan_id === loan.id);
+                    const paidCount = Math.min(duration, payments.length);
                     return `
                         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
                             <div class="flex justify-between items-center">
-                                <span class="font-bold text-slate-800">ණය මුදල: ${formatLKR(loan.principal)} (මාස ${duration} - 5% පොලිය)</span>
+                                <span class="font-bold text-slate-800">ණය මුදල: ${formatLKR(loan.principal)} (මාස ${duration} - 5% මාසික පොලිය)</span>
                                 <span class="px-2.5 py-0.5 rounded-full font-bold ${loan.status === 'Active' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
                                     ${loan.status === 'Active' ? 'සක්‍රීය' : 'ගෙවා නිමයි'}
                                 </span>
@@ -1487,14 +1512,13 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                                 <div><span class="text-slate-500 block">ඉතිරි ශේෂය:</span><strong class="text-amber-700">${formatLKR(remaining)}</strong></div>
                             </div>
                             <div class="text-[11px] text-slate-500 pt-1">
-                                ගෙවූ වාරික (${payments.length} / ${duration}): ${payments.length === 0 ? 'තවම ගෙවා නැත' : payments.map(p => `${p.paid_date} (${formatLKR(p.amount)})`).join(', ')}
+                                ගෙවූ වාරික (${paidCount} / ${duration}): ${payments.length === 0 ? 'තවම ගෙවා නැත' : payments.map(p => `${p.paid_date} (${formatLKR(p.amount)})`).join(', ')}
                             </div>
                         </div>
                     `;
                 }).join('');
             }
 
-            // Render Member's Subscriptions
             const subsBody = document.getElementById('memPortalSubsBody');
             subsBody.innerHTML = mySubs.length === 0
                 ? `<tr><td colspan="3" class="py-6 text-center text-slate-400 text-xs">මාසික මුදල් ගෙවීම් වාර්තා නොමැත.</td></tr>`
@@ -1506,7 +1530,6 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                     </tr>
                 `).join('');
 
-            // Render Society Welfare Notices
             const welfareBody = document.getElementById('memPortalWelfareBody');
             welfareBody.innerHTML = appData.welfare_transactions.length === 0
                 ? `<tr><td colspan="3" class="py-6 text-center text-slate-400 text-xs">සුභසාධන නිවේදන නොමැත.</td></tr>`
@@ -1527,6 +1550,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
         // --- Initialization ---
         window.addEventListener('DOMContentLoaded', async () => {
             setDefaultDates();
+            calculateLoanPreview();
             loadAdminCredentials();
             loadSupabaseConfig();
             loadLocalData();
@@ -1535,7 +1559,6 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 await syncWithSupabase(false);
             }
 
-            // Restore session if active in this tab
             const savedSession = sessionStorage.getItem(SESSION_KEY);
             if (savedSession) {
                 try {
@@ -1545,7 +1568,6 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 } catch (e) {}
             }
 
-            // Otherwise show Login Screen
             document.getElementById('loginScreen').classList.remove('hidden');
         });
 
@@ -2375,8 +2397,9 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 showToast('බාගත කිරීමට දත්ත නොමැත.', 'error');
                 return;
             }
-            const headers = ['Date', 'Category', 'Description', 'Type', 'Amount_LKR'];
+            const headers = ['Society', 'Date', 'Category', 'Description', 'Type', 'Amount_LKR'];
             const rows = txs.map(t => [
+                '"තැපැල් සුභසාධක සංගමය (Postal Welfare Society)"',
                 t.date,
                 `"${t.category}"`,
                 `"${t.description.replace(/"/g, '""')}"`,
@@ -2388,7 +2411,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `welfare_report_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.download = `postal_welfare_report_${new Date().toISOString().slice(0, 10)}.csv`;
             link.click();
             URL.revokeObjectURL(url);
             showToast('CSV වාර්තාව බාගත විය.');
@@ -2420,7 +2443,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
             const content = document.getElementById('receiptPrintableArea').innerHTML;
             const win = window.open('', '', 'width=400,height=550');
             win.document.write(`
-                <html><head><title>Receipt</title>
+                <html><head><title>තැපැල් සුභසාධක සංගමය - Receipt</title>
                 <style>body{font-family:sans-serif;padding:20px;text-align:center;} .flex{display:flex;justify-content:space-between;margin:6px 0;font-size:13px;}</style>
                 </head><body>${content}</body></html>
             `);
@@ -2459,7 +2482,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 }
                 if (mobBadge) {
                     mobBadge.className = 'text-[11px] text-emerald-600 font-semibold';
-                    mobBadge.textContent = 'Supabase Cloud Connected';
+                    mobBadge.textContent = 'Postal Welfare Society • Cloud Sync';
                 }
                 if (headerSyncBtn) headerSyncBtn.classList.remove('hidden');
                 if (loginCloudStatus) loginCloudStatus.innerHTML = '<i class="fa-solid fa-cloud text-emerald-600 mr-1"></i>Supabase Cloud Connected';
@@ -2470,7 +2493,7 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
                 }
                 if (mobBadge) {
                     mobBadge.className = 'text-[11px] text-amber-600 font-medium';
-                    mobBadge.textContent = 'Admin Mode (Local)';
+                    mobBadge.textContent = 'Postal Welfare Society';
                 }
                 if (headerSyncBtn) headerSyncBtn.classList.add('hidden');
                 if (loginCloudStatus) loginCloudStatus.innerHTML = '<i class="fa-solid fa-database mr-1"></i>Local Storage Ready';
@@ -2508,6 +2531,20 @@ CREATE TABLE IF NOT EXISTS welfare_transactions (
             supabaseClient = window.supabase.createClient(url, key);
             updateSyncBadges(true);
             closeSettingsModal();
+            await syncWithSupabase(true);
+        }
+
+        async function testSupabaseConnection() {
+            const url = document.getElementById('sbUrlInput').value.trim();
+            const key = document.getElementById('sbKeyInput').value.trim();
+            if (!url || !key) {
+                showToast('කරුණාකර Project URL සහ Anon Key ඇතුළත් කරන්න.', 'error');
+                return;
+            }
+            sbConfig = { url, key };
+            localStorage.setItem(SB_CONFIG_KEY, JSON.stringify(sbConfig));
+            supabaseClient = window.supabase.createClient(url, key);
+            updateSyncBadges(true);
             await syncWithSupabase(true);
         }
 
